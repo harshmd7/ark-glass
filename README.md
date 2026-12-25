@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ARK GLASS
 
-## Getting Started
+Premium Next.js website and private catalogue dashboard for ARK GLASS.
 
-First, run the development server:
+## Setup
+
+1. Install dependencies: `npm install`
+2. Copy `.env.example` to `.env.local`.
+3. Set the MongoDB, JWT, Cloudinary, WhatsApp and public site values.
+4. Start the application: `npm run dev`
+5. Create the administrator once through the protected setup API:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+curl -X POST http://localhost:3000/api/admin/setup \
+  -H "Content-Type: application/json" \
+  -H "x-setup-key: YOUR_ADMIN_SETUP_KEY" \
+  -d '{"email":"admin@example.com","password":"A_LONG_SECURE_PASSWORD"}'
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000/admin/login`. The setup endpoint rejects additional administrator accounts.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## External configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **MongoDB:** Set `MONGODB_URI`.
+- **Cloudinary:** Set `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`.
+- **WhatsApp:** `NEXT_PUBLIC_WHATSAPP_NUMBER` is set to `917073552456` by default.
+- **Instagram:** Set `NEXT_PUBLIC_INSTAGRAM_URL` to the verified brand profile.
+- **Security:** Generate a long random `ADMIN_JWT_SECRET` and protect `ADMIN_SETUP_KEY`.
 
-## Learn More
+The MongoDB connection string included in the original request is sensitive. It must be replaced in `.env.local`, never committed, and should be rotated if it was exposed.
 
-To learn more about Next.js, take a look at the following resources:
+## Commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Development: `npm run dev`
+- Production build: `npm run build`
+- Production server: `npm start`
+- Lint: `npm run lint`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy on Vercel or another Node.js host. Configure all required environment variables in the provider and set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain.

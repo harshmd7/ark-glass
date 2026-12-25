@@ -6,8 +6,9 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { whatsappUrl } from "@/lib/config";
+import { formatPrice } from "@/lib/format";
 
-type Product = { _id:string; name:string; slug:string; description:string; images:string[]; category:{name:string;slug:string} };
+type Product = { _id:string; name:string; slug:string; description:string; price?:number; quantity?:number; images:string[]; category:{name:string;slug:string} };
 type Category = { _id:string; name:string; slug:string };
 
 export default function ProductsPage() {
@@ -28,7 +29,7 @@ export default function ProductsPage() {
     <>
       <SiteHeader />
       <main>
-        <section className="page-hero"><p className="section-kicker">The collection</p><h1>Glass & mirror<br />solutions.</h1></section>
+        <section className="page-hero"><p className="section-kicker">The collection</p><h1>Glass partitions,<br />mirrors & more.</h1></section>
         <div className="catalog-toolbar">
           <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search products" aria-label="Search products" />
           <select value={category} onChange={e=>setCategory(e.target.value)} aria-label="Filter by category">
@@ -59,6 +60,14 @@ export default function ProductsPage() {
                 <small>{product.category?.name || "Uncategorised"}</small>
                 <h2>{product.name}</h2>
                 <p>{product.description.slice(0,110)}{product.description.length>110?"…":""}</p>
+                <p className="product-price">{typeof product.price === "number" ? formatPrice(product.price) : "Contact for price"}</p>
+                <p className="product-availability">
+                  {typeof product.quantity !== "number"
+                    ? "Availability on request"
+                    : product.quantity > 0
+                      ? `${product.quantity} units available`
+                      : "Out of stock"}
+                </p>
                 <div className="product-actions">
                   <Link href={`/products/${product.slug}`}>View details</Link>
                   <a href={whatsappUrl(`Hello ARK GLASS, I am interested in ${product.name}. Please share more details and pricing.`)} target="_blank" rel="noreferrer">Enquire</a>

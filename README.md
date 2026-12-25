@@ -29,6 +29,8 @@ Open `http://localhost:3000/admin/login`. The setup endpoint rejects additional 
 
 The MongoDB connection string included in the original request is sensitive. It must be replaced in `.env.local`, never committed, and should be rotated if it was exposed.
 
+Products support an INR price and a whole-number available quantity. Quantity is displayed as stock information only; this enquiry-based catalogue does not reserve or decrement stock.
+
 ## Commands
 
 - Development: `npm run dev`
@@ -38,4 +40,4 @@ The MongoDB connection string included in the original request is sensitive. It 
 
 ## Deployment
 
-Deploy on Vercel or another Node.js host. Configure all required environment variables in the provider and set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain.
+Deploy on Vercel or another Node.js host. Configure all required environment variables in the provider and set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain. Preview deployments should remain protected and are not suitable for indexing; verify SEO using the public production domain.

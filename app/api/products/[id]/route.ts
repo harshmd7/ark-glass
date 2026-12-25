@@ -18,6 +18,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   const parsed = z.object({
     name: z.string().trim().min(2).max(120).optional(),
     description: z.string().trim().min(10).max(5000).optional(),
+    price: z.number().finite().min(0).optional(),
+    quantity: z.number().int().min(0).optional(),
     category: z.string().optional(),
     images: z.array(z.url()).max(10).optional(),
     featured: z.boolean().optional(),

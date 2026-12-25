@@ -3,12 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { whatsappUrl } from "@/lib/config";
+import { formatPrice } from "@/lib/format";
 
 type Product = {
   _id: string;
   name: string;
   slug: string;
   description: string;
+  price?: number;
+  quantity?: number;
   images?: string[];
   featured: boolean;
   category?: { name: string } | null;
@@ -47,7 +50,7 @@ export default function FeaturedProducts() {
       <div className="featured-products-header">
         <div>
           <p className="section-kicker">From the collection</p>
-          <h2>Explore our products.</h2>
+          <h2>Glass partitions, mirrors & more.</h2>
         </div>
         <Link className="featured-products-link" href="/products">View all products</Link>
       </div>
@@ -80,6 +83,14 @@ export default function FeaturedProducts() {
                 <small>{product.category?.name || "ARK GLASS"}</small>
                 <h3>{product.name}</h3>
                 <p>{product.description.slice(0, 110)}{product.description.length > 110 ? "…" : ""}</p>
+                <p className="product-price">{typeof product.price === "number" ? formatPrice(product.price) : "Contact for price"}</p>
+                <p className="product-availability">
+                  {typeof product.quantity !== "number"
+                    ? "Availability on request"
+                    : product.quantity > 0
+                      ? `${product.quantity} units available`
+                      : "Out of stock"}
+                </p>
                 <div className="product-actions">
                   <Link href={`/products/${product.slug}`}>View details</Link>
                   <a

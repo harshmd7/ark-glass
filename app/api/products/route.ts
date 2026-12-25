@@ -31,6 +31,8 @@ export async function POST(request: Request) {
   const parsed = z.object({
     name: z.string().trim().min(2).max(120),
     description: z.string().trim().min(10).max(5000),
+    price: z.number().finite().min(0),
+    quantity: z.number().int().min(0),
     category: z.string().min(1),
     images: z.array(z.url()).max(10).default([]),
     featured: z.boolean().default(false),

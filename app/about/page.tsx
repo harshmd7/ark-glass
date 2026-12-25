@@ -3,7 +3,11 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppButton from "@/components/WhatsAppButton";
-export const metadata:Metadata={title:"About Us",description:"Learn about the ARK GLASS approach to glass and mirror solutions."};
+export const metadata: Metadata = {
+  title: "About Us",
+  description: "Learn about the ARK GLASS approach to architectural glass and mirror solutions.",
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage(){
   return <><SiteHeader /><main>

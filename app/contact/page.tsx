@@ -4,7 +4,11 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { INSTAGRAM_URL, whatsappUrl, WHATSAPP_NUMBER } from "@/lib/config";
-export const metadata:Metadata={title:"Contact",description:"Contact ARK GLASS through WhatsApp or Instagram."};
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Contact ARK GLASS to discuss glass partitions, mirrors, shower enclosures and other project requirements.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage(){
   return <><SiteHeader /><main>
